@@ -35,7 +35,7 @@ The audit reads every container on the host and reports each problem by name:
 | Image tags | A tag must name a version. Not allowed: no tag at all, `latest`, `nightly`, or any tag containing `rolling`; and a major-only tag such as `16` or `v3`, except for the databases in `docker_major_pin_allowed`, which are pinned to a major version on purpose. Renovate keeps the pins current ([trust-but-verify](https://github.com/zacharyrichter/trust-but-verify)) |
 | Tag exceptions | `docker_tag_exceptions` holds a regular expression per exception, with its reason beside it. [`host_vars/mgmt-services.yml`](../inventory/host_vars/mgmt-services.yml) shows two: a browser image that follows its daily build for security fixes, and a locally built image with no upstream version |
 | Log size | The container's `max-size` matches the daemon's. A mismatch means the container predates the setting and needs recreating |
-| Management agent | `PERIPHERY_DISABLE_TERMINALS=true` (all host access is SSH), and `PERIPHERY_ALLOWED_IPS` set wherever the agent's port is published |
+| Management agent | `PERIPHERY_DISABLE_TERMINALS=true` (all host access is SSH), and `PERIPHERY_ALLOWED_IPS` set wherever the agent's port is published. [deployer-holds-the-keys](https://github.com/zacharyrichter/deployer-holds-the-keys) explains why and checks each agent's running settings |
 
 ## Networks
 
